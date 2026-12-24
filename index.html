@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+  <title>Arquitetura BJJ · Arsenal 360° (Faixa Azul → Roxa)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============================ HEADER FIXO ============================ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" id="brand-home" title="Voltar para Filosofia">
+        <div class="brand-mark">BJJ</div>
+        <div class="brand-text">
+          <span class="brand-title">Arquitetura BJJ</span>
+          <span class="brand-sub">Arsenal 360° · 1,72 m / 85 kg</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navegação principal">
+        <button class="nav-tab active" data-tab="filosofia">Filosofia</button>
+        <button class="nav-tab" data-tab="melhorar">Coisas a Melhorar</button>
+        <button class="nav-tab" data-tab="arsenal">Arsenal</button>
+        <button class="nav-tab" data-tab="dicas">Dicas de Treino</button>
+        <button class="nav-tab" data-tab="videos">Vídeos YT</button>
+      </nav>
+
+      <div class="header-progress" title="Progresso de domínio no Arsenal 360°">
+        <div class="hp-bar"><div class="hp-fill" id="global-progress-fill"></div></div>
+        <span class="hp-label" id="global-progress-text">0%</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================ CONTEÚDO PRINCIPAL ============================ -->
+  <main class="container">
+
+    <!-- ABA 1: FILOSOFIA -->
+    <section id="tab-filosofia" class="tab-panel active"></section>
+
+    <!-- ABA 2: COISAS A MELHORAR -->
+    <section id="tab-melhorar" class="tab-panel"></section>
+
+    <!-- ABA 3: ARSENAL -->
+    <section id="tab-arsenal" class="tab-panel"></section>
+
+    <!-- ABA 4: DICAS DE TREINO -->
+    <section id="tab-dicas" class="tab-panel"></section>
+
+    <!-- ABA 5: VÍDEOS YT -->
+    <section id="tab-videos" class="tab-panel"></section>
+
+  </main>
+
+  <!-- ============================ BARRA MOBILE INFERIOR ============================ -->
+  <nav class="mobile-bottom-nav" aria-label="Navegação móvel">
+    <button class="mobile-tab active" data-tab="filosofia">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <span>Filosofia</span>
+    </button>
+    <button class="mobile-tab" data-tab="melhorar">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
+      <span>Melhorar</span>
+    </button>
+    <button class="mobile-tab" data-tab="arsenal">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Arsenal</span>
+    </button>
+    <button class="mobile-tab" data-tab="dicas">
+      <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Treino</span>
+    </button>
+    <button class="mobile-tab" data-tab="videos">
+      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+      <span>Vídeos</span>
+    </button>
+  </nav>
+
+  <!-- ============================ MODAL LIGHTBOX DE IMAGEM ============================ -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true">
+    <div class="lightbox-content">
+      <button class="modal-close" id="lightbox-close" aria-label="Fechar imagem">&times;</button>
+      <div class="lb-img-wrap" id="lightbox-wrap">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox-cap" id="lightbox-cap"></div>
+    </div>
+  </div>
+
+  <!-- ============================ MODAL ADICIONAR VÍDEO YT ============================ -->
+  <div class="modal-backdrop" id="add-video-modal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="position:relative;">
+      <button class="modal-close" id="add-video-close" aria-label="Fechar">&times;</button>
+      <h3>Adicionar Vídeo do YouTube</h3>
+      <form id="add-video-form" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="field">
+          <label for="av-url">Link do YouTube *</label>
+          <input id="av-url" class="input-tactical" style="width:100%;" placeholder="https://www.youtube.com/watch?v=... ou youtu.be/..." required>
+        </div>
+        <div class="field">
+          <label for="av-title">Título *</label>
+          <input id="av-title" class="input-tactical" style="width:100%;" placeholder="Ex.: Detalhe da Raspagem de Meia-Borboleta" required>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="field">
+            <label for="av-block">Bloco</label>
+            <select id="av-block" class="select-tactical" style="width:100%;">
+              <option value="B1">B1 · Retenção/Escapes</option>
+              <option value="B2">B2 · Borboleta/SLX</option>
+              <option value="B3">B3 · Pressão/Body Lock</option>
+              <option value="B4">B4 · Collar/K/Coyote</option>
+              <option value="B5">B5 · HQ/Leg Drag/KC</option>
+              <option value="B6">B6 · Integração 360°</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="av-mod">Modalidade</label>
+            <select id="av-mod" class="select-tactical" style="width:100%;">
+              <option value="Gi/No-Gi">Gi / No-Gi</option>
+              <option value="Gi">Gi (Kimono)</option>
+              <option value="No-Gi">No-Gi</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="av-note">O que observar (opcional)</label>
+          <input id="av-note" class="input-tactical" style="width:100%;" placeholder="Ex.: Posição da cabeça e pegada na gola">
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar na Minha Videoteca</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
